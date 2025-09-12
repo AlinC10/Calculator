@@ -1,7 +1,9 @@
+// TOFIX: dot on the second number does not work
+
 const buttons = document.getElementById("numbers-operators");
 let result, operator;
-const numberSize = 10;
-const operators = "%/*-+";
+const numberSize = 9;
+const operators = "%/*-+x";
 const calculus = document.getElementById("calculus");
 const showResult = document.getElementById("result");
 
@@ -33,7 +35,10 @@ function checkWhereToPutDot(text) {
 }
 
 function checkMaxNumberSize(text) {
-    return text.length < numberSize;
+    if ((!operator && text.length >= numberSize) || ((operator && text.slice(text.indexOf(operator) + 2).length >= numberSize))) {
+        return 0;
+    }
+        return 1;
 }
 
 function sum(a, b) {
@@ -66,6 +71,7 @@ function evaluate(text) {
             else result = round(divide(+firstNumber, +secondNumber));
             return 1;
         case "*":
+        case "x":
             result = round(multiply(+firstNumber, +secondNumber));
             return 1;
         case "-":
@@ -95,33 +101,40 @@ function addOperator(selectedValue) {
     calculus.textContent += ` ${operator} `;
 }
 
-buttons.addEventListener("click", (e) => {
-    const selectedValue = e.target.textContent;
-    if (selectedValue.length > 2) return;
-    const text = calculus.textContent;
+function calculator(selectedValue, deleteAll = "AC", backspace = "C", enter = "=") {
     if (operators.includes(selectedValue)) {
         addOperator(selectedValue);
         return;
     }
     switch (selectedValue) {
-        case "AC":
+        case deleteAll:
             clearAll();
             return;
-        case "C":
+        case backspace:
             clear();
             return;
-        case "=":
-            if (evaluate(text)) showResult.textContent = result;
+        case enter:
+            if (evaluate(calculus.textContent)) showResult.textContent = result;
             return;
     }
-    if (!operator && !checkMaxNumberSize(text)) return;
-    if (operator && !checkMaxNumberSize(text.slice(text.indexOf(operator) + 2)))
-        return;
-    if (Number(selectedValue) || selectedValue === "0") {
+    if(!checkMaxNumberSize(calculus.textContent)) return;
+    if (+selectedValue >= 0 && +selectedValue <= 9) {
         showResult.textContent = "";
         calculus.textContent += selectedValue;
         return;
-    } else if (!operator) checkWhereToPutDot(text);
+    } else if (!operator) checkWhereToPutDot(calculus.textContent);
     else if (operator)
-        checkWhereToPutDot(text.slice(text.indexOf(operator) + 2));
+        checkWhereToPutDot(calculus.textContent.slice(text.indexOf(operator) + 2));
+}
+
+buttons.addEventListener("click", (e) => {
+    const selectedValue = e.target.textContent;
+    if (selectedValue.length > 2) return;
+    calculator(selectedValue);
 });
+
+
+document.addEventListener("keydown", e => {
+    const selectedValue = e.key;
+    calculator(selectedValue, "Delete", "Backspace", "Enter");  
+})
