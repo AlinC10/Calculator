@@ -53,6 +53,18 @@ button:hover {
     background-color: #f5eded;
 }
 
-#zero {
-    max-width: 80.5px;
+#screen {
+    box-sizing: border-box;
+    font-size: 32px;
+    text-align: right;
+    padding-right: 16px;
+    padding-top: 13px;
 }
+
+#result {
+    color: #f5eded;
+}
+
+/*#zero {
+    max-width: 80.5px;
+}*/
