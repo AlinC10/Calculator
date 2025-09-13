@@ -1,5 +1,3 @@
-// TOFIX: dot on the second number does not work
-
 const buttons = document.getElementById("numbers-operators");
 let result, operator;
 const numberSize = 9;
@@ -35,10 +33,14 @@ function checkWhereToPutDot(text) {
 }
 
 function checkMaxNumberSize(text) {
-    if ((!operator && text.length >= numberSize) || ((operator && text.slice(text.indexOf(operator) + 2).length >= numberSize))) {
+    if (
+        (!operator && text.length >= numberSize) ||
+        (operator &&
+            text.slice(text.indexOf(operator) + 2).length >= numberSize)
+    ) {
         return 0;
     }
-        return 1;
+    return 1;
 }
 
 function sum(a, b) {
@@ -87,8 +89,8 @@ function addOperator(selectedValue) {
     if (
         calculus.textContent.length === 0 ||
         calculus.textContent.charAt(calculus.textContent.length - 1) === " "
-        )
-        return; //FIXED: if it's only one number and double press one operator it shows result as the first number
+    )
+        return;
     if (calculus.textContent.indexOf(".") === calculus.textContent.length - 1) {
         clear(calculus);
     }
@@ -101,7 +103,12 @@ function addOperator(selectedValue) {
     calculus.textContent += ` ${operator} `;
 }
 
-function calculator(selectedValue, deleteAll = "AC", backspace = "C", enter = "=") {
+function calculator(
+    selectedValue,
+    deleteAll = "AC",
+    backspace = "C",
+    enter = "="
+) {
     if (operators.includes(selectedValue)) {
         addOperator(selectedValue);
         return;
@@ -117,14 +124,20 @@ function calculator(selectedValue, deleteAll = "AC", backspace = "C", enter = "=
             if (evaluate(calculus.textContent)) showResult.textContent = result;
             return;
     }
-    if(!checkMaxNumberSize(calculus.textContent)) return;
+    if (!checkMaxNumberSize(calculus.textContent)) return;
     if (+selectedValue >= 0 && +selectedValue <= 9) {
         showResult.textContent = "";
         calculus.textContent += selectedValue;
         return;
-    } else if (!operator) checkWhereToPutDot(calculus.textContent);
-    else if (operator)
-        checkWhereToPutDot(calculus.textContent.slice(text.indexOf(operator) + 2));
+    } else if (selectedValue === ".") {
+        if (!operator) checkWhereToPutDot(calculus.textContent);
+        else if (operator)
+            checkWhereToPutDot(
+                calculus.textContent.slice(
+                    calculus.textContent.indexOf(operator) + 2
+                )
+            );
+    }
 }
 
 buttons.addEventListener("click", (e) => {
@@ -133,8 +146,7 @@ buttons.addEventListener("click", (e) => {
     calculator(selectedValue);
 });
 
-
-document.addEventListener("keydown", e => {
+document.addEventListener("keydown", (e) => {
     const selectedValue = e.key;
-    calculator(selectedValue, "Delete", "Backspace", "Enter");  
-})
+    calculator(selectedValue, "Delete", "Backspace", "Enter");
+});

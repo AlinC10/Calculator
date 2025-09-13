@@ -65,6 +65,7 @@ button:hover {
     color: #f5eded;
 }
 
-/*#zero {
-    max-width: 80.5px;
-}*/
+#equal,
+#clearAll {
+    flex: 2;
+}
