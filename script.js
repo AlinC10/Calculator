@@ -142,7 +142,7 @@ function calculator(
 
 buttons.addEventListener("click", (e) => {
     const selectedValue = e.target.textContent;
-    if (selectedValue.length > 2) return;
+    if (selectedValue.length > 2) return; //check if we press a button or if we pressed near one(if we press near a button, selectedValue will have a value of the row)
     calculator(selectedValue);
 });
 
