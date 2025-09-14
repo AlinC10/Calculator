@@ -6,6 +6,8 @@ This project is a calculator that does the basic mathematical operations: add, s
 
 For example, 12+7+2 will be done in the following order: 12+7 will be calculated and the result (19) will be used to for 19+2.
 
+Live preview: https://alinc10.github.io/Calculator/
+
 ## How It's Made
 Tech used: HTML, CSS, JavaScript.
 
